@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f4f4f4"/><text x="200" y="210" font-family="Arial,sans-serif" font-size="28" fill="#999" text-anchor="middle">Фото незабаром</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Фото незабаром">
+<rect width="400" height="400" fill="#0a0a0a"/>
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="9" y="9" width="2" height="2" fill="#72e800" opacity=".16"/></pattern></defs>
+<rect width="400" height="400" fill="url(#g)"/>
+<g fill="none" stroke="#72e800" stroke-width="3" opacity=".85"><path d="M28 70V28h42M330 28h42v42M372 330v42h-42M70 372H28v-42"/></g>
+<g font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">
+<text x="200" y="196" font-size="64" font-weight="700" fill="#72e800">&gt;_</text>
+<text x="200" y="244" font-size="17" font-weight="700" fill="#f2f2f2" letter-spacing="2">[ NO_IMAGE ]</text>
+<text x="200" y="272" font-size="13" fill="#8a8a8a">// фото незабаром</text>
+</g></svg>
