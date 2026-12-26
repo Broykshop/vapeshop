@@ -260,7 +260,7 @@ const P=[
  {
   "id": 106,
   "n": "Vaporesso Xros 5 Mini Orange",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": true,
   "isNew": false,
@@ -308,7 +308,7 @@ const P=[
  {
   "id": 107,
   "n": "Vaporesso Xros 5 Mini Purple",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": true,
   "isNew": false,
@@ -1355,13 +1355,13 @@ const P=[
  },
  {
   "id": 136,
-  "n": "Chaser Black Blackberry Sour Raspberry 30 мл",
+  "n": "Chaser Black Ожина кисла малина 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-blackberry-sour-raspberry-30-ml.jpg",
-  "desc": "Рідина Chaser Black Blackberry Sour Raspberry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Ожина кисла малина 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -1371,7 +1371,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blackberry Sour Raspberry"
+    "Ожина кисла малина"
    ],
    [
     "💧",
@@ -1492,13 +1492,13 @@ const P=[
  },
  {
   "id": 140,
-  "n": "ELFLIQ Blueberry",
+  "n": "ELFLIQ Чорниця",
   "p": 350,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/elfliq-blueberry.jpg",
-  "desc": "Рідина ELFLIQ Blueberry.",
+  "desc": "Рідина ELFLIQ Чорниця.",
   "specs": [
    [
     "🏷️",
@@ -1508,7 +1508,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blueberry"
+    "Чорниця"
    ],
    [
     "💧",
@@ -1520,13 +1520,13 @@ const P=[
  },
  {
   "id": 141,
-  "n": "ELFLIQ ElfBull Ice",
+  "n": "ELFLIQ Редбулл айс",
   "p": 350,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/elfliq-elfbull-ice.jpg",
-  "desc": "Рідина ELFLIQ ElfBull Ice.",
+  "desc": "Рідина ELFLIQ Редбулл айс.",
   "specs": [
    [
     "🏷️",
@@ -1536,7 +1536,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "ElfBull Ice"
+    "Редбулл айс"
    ],
    [
     "💧",
@@ -1548,13 +1548,13 @@ const P=[
  },
  {
   "id": 142,
-  "n": "ELFLIQ Grape Cherry",
+  "n": "ELFLIQ Виноград вишня",
   "p": 350,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/elfliq-grape-cherry.jpg",
-  "desc": "Рідина ELFLIQ Grape Cherry.",
+  "desc": "Рідина ELFLIQ Виноград вишня.",
   "specs": [
    [
     "🏷️",
@@ -1564,7 +1564,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Grape Cherry"
+    "Виноград вишня"
    ],
    [
     "💧",
@@ -1576,13 +1576,13 @@ const P=[
  },
  {
   "id": 143,
-  "n": "ELFLIQ Watermelon Sour Peach",
+  "n": "ELFLIQ Кавун кислий персик",
   "p": 350,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/elfliq-watermelon-sour-peach.jpg",
-  "desc": "Рідина ELFLIQ Watermelon Sour Peach.",
+  "desc": "Рідина ELFLIQ Кавун кислий персик.",
   "specs": [
    [
     "🏷️",
@@ -1592,7 +1592,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Watermelon Sour Peach"
+    "Кавун кислий персик"
    ]
   ],
   "oos": true
@@ -1600,7 +1600,7 @@ const P=[
  {
   "id": 144,
   "n": "Снюс Cuba 43 мг Ice Cherry",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,
@@ -1628,7 +1628,7 @@ const P=[
  {
   "id": 145,
   "n": "Снюс Cuba 150 мг Bubblegum",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,
@@ -1655,7 +1655,7 @@ const P=[
  {
   "id": 146,
   "n": "Снюс Cuba 150 мг Ice Cool",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,
@@ -1952,13 +1952,13 @@ const P=[
  },
  {
   "id": 157,
-  "n": "Chaser Beat HAWAI Vibe 30 мл",
+  "n": "Chaser Beat Гавайський вайб 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-hawai-vibe-30-ml.jpg",
-  "desc": "Рідина Chaser Beat HAWAI Vibe 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Гавайський вайб 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -1968,7 +1968,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "HAWAI Vibe"
+    "Гавайський вайб"
    ],
    [
     "💧",
@@ -1979,13 +1979,13 @@ const P=[
  },
  {
   "id": 158,
-  "n": "Chaser Beat Watermelon Wave 30 мл",
+  "n": "Chaser Beat Кавунова хвиля 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-watermelon-wave-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Watermelon Wave 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Кавунова хвиля 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -1995,7 +1995,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Watermelon Wave"
+    "Кавунова хвиля"
    ],
    [
     "💧",
@@ -2006,13 +2006,13 @@ const P=[
  },
  {
   "id": 159,
-  "n": "Chaser Lux Apple Peach 30 мл",
+  "n": "Chaser Lux Яблуко персик 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-apple-peach-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Apple Peach 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Яблуко персик 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2022,7 +2022,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Apple Peach"
+    "Яблуко персик"
    ],
    [
     "💧",
@@ -2033,13 +2033,13 @@ const P=[
  },
  {
   "id": 160,
-  "n": "Chaser Lux Apple Tobacco 30 мл",
+  "n": "Chaser Lux Яблуко тютюн 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-apple-tobacco-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Apple Tobacco 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Яблуко тютюн 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2049,7 +2049,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Apple Tobacco"
+    "Яблуко тютюн"
    ],
    [
     "💧",
@@ -2060,13 +2060,13 @@ const P=[
  },
  {
   "id": 161,
-  "n": "Chaser Lux Blueberry Mint 30 мл",
+  "n": "Chaser Lux Чорниця м’ята 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-blueberry-mint-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Blueberry Mint 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Чорниця м’ята 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2076,7 +2076,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blueberry Mint"
+    "Чорниця м’ята"
    ],
    [
     "💧",
@@ -2087,13 +2087,13 @@ const P=[
  },
  {
   "id": 162,
-  "n": "Chaser Lux Blueberry Raspberry 30 мл",
+  "n": "Chaser Lux Чорниця малина 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-blueberry-raspberry-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Blueberry Raspberry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Чорниця малина 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2103,7 +2103,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blueberry Raspberry"
+    "Чорниця малина"
    ],
    [
     "💧",
@@ -2114,13 +2114,13 @@ const P=[
  },
  {
   "id": 163,
-  "n": "Chaser Lux Coconut Melon 30 мл",
+  "n": "Chaser Lux Кокос диня 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-coconut-melon-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Coconut Melon 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Кокос диня 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2130,7 +2130,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Coconut Melon"
+    "Кокос диня"
    ],
    [
     "💧",
@@ -2141,13 +2141,13 @@ const P=[
  },
  {
   "id": 164,
-  "n": "Chaser Lux Energetic 30 мл",
+  "n": "Chaser Lux Енергетик 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-energetic-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Energetic 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Енергетик 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2157,7 +2157,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Energetic"
+    "Енергетик"
    ],
    [
     "💧",
@@ -2168,13 +2168,13 @@ const P=[
  },
  {
   "id": 165,
-  "n": "Chaser Lux Fresh Fruits 30 мл",
+  "n": "Chaser Lux Свіжі фрукти 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-fresh-fruits-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Fresh Fruits 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Свіжі фрукти 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2184,7 +2184,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Fresh Fruits"
+    "Свіжі фрукти"
    ],
    [
     "💧",
@@ -2195,13 +2195,13 @@ const P=[
  },
  {
   "id": 166,
-  "n": "Chaser Lux Grape Mint 30 мл",
+  "n": "Chaser Lux Виноград м’ята 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-grape-mint-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Grape Mint 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Виноград м’ята 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2211,7 +2211,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Grape Mint"
+    "Виноград м’ята"
    ],
    [
     "💧",
@@ -2222,13 +2222,13 @@ const P=[
  },
  {
   "id": 167,
-  "n": "Chaser Lux Ice Latte 30 мл",
+  "n": "Chaser Lux Айс лате 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-ice-late-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Ice Latte 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Айс лате 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2238,7 +2238,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Ice Latte"
+    "Айс лате"
    ],
    [
     "💧",
@@ -2249,13 +2249,13 @@ const P=[
  },
  {
   "id": 168,
-  "n": "Chaser Lux Mango Nectar 30 мл",
+  "n": "Chaser Lux Манго нектар 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-mango-nectar-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Mango Nectar 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Манго нектар 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2265,7 +2265,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Mango Nectar"
+    "Манго нектар"
    ],
    [
     "💧",
@@ -2276,13 +2276,13 @@ const P=[
  },
  {
   "id": 169,
-  "n": "Chaser Lux Sour Apple 30 мл",
+  "n": "Chaser Lux Кисле яблуко 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-sour-apple-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Sour Apple 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Кисле яблуко 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2292,7 +2292,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Sour Apple"
+    "Кисле яблуко"
    ],
    [
     "💧",
@@ -2303,13 +2303,13 @@ const P=[
  },
  {
   "id": 170,
-  "n": "Chaser Lux Sour Melon 30 мл",
+  "n": "Chaser Lux Кисла диня 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-sour-melon-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Sour Melon 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Кисла диня 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2319,7 +2319,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Sour Melon"
+    "Кисла диня"
    ],
    [
     "💧",
@@ -2330,13 +2330,13 @@ const P=[
  },
  {
   "id": 171,
-  "n": "Chaser Lux Strawberry Raspberry 30 мл",
+  "n": "Chaser Lux Полуниця малина 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-strawberry-raspberry-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Strawberry Raspberry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Полуниця малина 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2346,7 +2346,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Strawberry Raspberry"
+    "Полуниця малина"
    ],
    [
     "💧",
@@ -2357,13 +2357,13 @@ const P=[
  },
  {
   "id": 172,
-  "n": "Chaser Lux Vitamin 30 мл",
+  "n": "Chaser Lux Вітамін 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-vitamin-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Vitamin 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Вітамін 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2373,7 +2373,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Vitamin"
+    "Вітамін"
    ],
    [
     "💧",
@@ -2384,13 +2384,13 @@ const P=[
  },
  {
   "id": 173,
-  "n": "Chaser Lux Watermelon Bubblegum 30 мл",
+  "n": "Chaser Lux Кавун з баблгам 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-watermelon-bubblegum-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Watermelon Bubblegum 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Кавун з баблгам 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2400,7 +2400,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Watermelon Bubblegum"
+    "Кавун з баблгам"
    ],
    [
     "💧",
@@ -2465,13 +2465,13 @@ const P=[
  },
  {
   "id": 176,
-  "n": "Chaser Black Bubblegum 30 мл",
+  "n": "Chaser Black Баблгам 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-bubblegum-30-ml.jpg",
-  "desc": "Рідина Chaser Black Bubblegum 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Баблгам 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2481,7 +2481,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Bubblegum"
+    "Баблгам"
    ],
    [
     "💧",
@@ -2492,13 +2492,13 @@ const P=[
  },
  {
   "id": 177,
-  "n": "Chaser Black Flirt 30 мл",
+  "n": "Chaser Black Флірт 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-flirt-30-ml.jpg",
-  "desc": "Рідина Chaser Black Flirt 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Флірт 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2508,7 +2508,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Flirt"
+    "Флірт"
    ],
    [
     "💧",
@@ -2519,13 +2519,13 @@ const P=[
  },
  {
   "id": 178,
-  "n": "Chaser Black Forest Mix 30 мл",
+  "n": "Chaser Black Лісовий мікс 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-forest-mix-30-ml.jpg",
-  "desc": "Рідина Chaser Black Forest Mix 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Лісовий мікс 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2535,7 +2535,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Forest Mix"
+    "Лісовий мікс"
    ],
    [
     "💧",
@@ -2546,13 +2546,13 @@ const P=[
  },
  {
   "id": 179,
-  "n": "Chaser Black Strawberry Blueberry 30 мл",
+  "n": "Chaser Black Полуниця чорниця 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-strawberry-blueberry-30-ml.jpg",
-  "desc": "Рідина Chaser Black Strawberry Blueberry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Полуниця чорниця 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2562,7 +2562,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Strawberry Blueberry"
+    "Полуниця чорниця"
    ],
    [
     "💧",
@@ -2573,13 +2573,13 @@ const P=[
  },
  {
   "id": 180,
-  "n": "Chaser Black Triple Berry 30 мл",
+  "n": "Chaser Black Потрійна ягода 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-tripple-berry-30-ml.jpg",
-  "desc": "Рідина Chaser Black Triple Berry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Потрійна ягода 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2589,7 +2589,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Triple Berry"
+    "Потрійна ягода"
    ],
    [
     "💧",
@@ -2600,13 +2600,13 @@ const P=[
  },
  {
   "id": 181,
-  "n": "Chaser Black Triple Sour Apple 30 мл",
+  "n": "Chaser Black Потрійне кисле яблуко 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-tripple-sour-apple-30-ml.jpg",
-  "desc": "Рідина Chaser Black Triple Sour Apple 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Потрійне кисле яблуко 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2616,7 +2616,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Triple Sour Apple"
+    "Потрійне кисле яблуко"
    ],
    [
     "💧",
@@ -2627,13 +2627,13 @@ const P=[
  },
  {
   "id": 182,
-  "n": "Chaser Black Pink Lemonade 30 мл",
+  "n": "Chaser Black Рожевий лимонад 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-pink-lemonade-30-ml.jpg",
-  "desc": "Рідина Chaser Black Pink Lemonade 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Рожевий лимонад 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2643,7 +2643,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Pink Lemonade"
+    "Рожевий лимонад"
    ],
    [
     "💧",
@@ -2654,13 +2654,13 @@ const P=[
  },
  {
   "id": 183,
-  "n": "Chaser Black Strawberry Apple Peach 30 мл",
+  "n": "Chaser Black Полуниця яблуко персик 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-strawberry-apple-peach-30-ml.jpg",
-  "desc": "Рідина Chaser Black Strawberry Apple Peach 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Полуниця яблуко персик 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2670,7 +2670,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Strawberry Apple Peach"
+    "Полуниця яблуко персик"
    ],
    [
     "💧",
@@ -2681,13 +2681,13 @@ const P=[
  },
  {
   "id": 184,
-  "n": "Chaser Black Triple Raspberry 30 мл",
+  "n": "Chaser Black Потрійна малина 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-black-tripple-raspberry-30-ml.jpg",
-  "desc": "Рідина Chaser Black Triple Raspberry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Black Потрійна малина 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2697,7 +2697,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Triple Raspberry"
+    "Потрійна малина"
    ],
    [
     "💧",
@@ -2764,13 +2764,13 @@ const P=[
  },
  {
   "id": 187,
-  "n": "Chaser Чорниця з ментолом 30 мл",
+  "n": "Chaser Чорниця ментол 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-chornytsia-z-mentolom-30-ml.jpg",
-  "desc": "Рідина Chaser Чорниця з ментолом 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Чорниця ментол 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -2780,15 +2780,14 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Чорниця з ментолом"
+    "Чорниця ментол"
    ],
    [
     "💧",
     "Об’єм",
     "30 мл"
    ]
-  ],
-  "oos": true
+  ]
  },
  {
   "id": 188,
@@ -3128,13 +3127,13 @@ const P=[
  },
  {
   "id": 200,
-  "n": "Chaser Beat Bass Berry 30 мл",
+  "n": "Chaser Beat Ягідний бас 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-bass-berry-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Bass Berry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Ягідний бас 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3144,7 +3143,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Bass Berry"
+    "Ягідний бас"
    ],
    [
     "💧",
@@ -3156,13 +3155,13 @@ const P=[
  },
  {
   "id": 201,
-  "n": "Chaser Beat Pineapple Bass 30 мл",
+  "n": "Chaser Beat Ананасовий бас 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-pineapple-bass-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Pineapple Bass 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Ананасовий бас 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3172,7 +3171,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Pineapple Bass"
+    "Ананасовий бас"
    ],
    [
     "💧",
@@ -3184,13 +3183,13 @@ const P=[
  },
  {
   "id": 202,
-  "n": "Chaser Beat Arctic House 30 мл",
+  "n": "Chaser Beat Арктичний хаус 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-arctic-house-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Arctic House 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Арктичний хаус 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3200,7 +3199,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Arctic House"
+    "Арктичний хаус"
    ],
    [
     "💧",
@@ -3212,13 +3211,13 @@ const P=[
  },
  {
   "id": 203,
-  "n": "Chaser Beat Blue Ice Beat 30 мл",
+  "n": "Chaser Beat Чорничне морозиво 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-blue-ice-beat-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Blue Ice Beat 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Чорничне морозиво 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3228,7 +3227,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blue Ice Beat"
+    "Чорничне морозиво"
    ],
    [
     "💧",
@@ -3240,13 +3239,13 @@ const P=[
  },
  {
   "id": 204,
-  "n": "Chaser Beat Bubble Berry Tune 30 мл",
+  "n": "Chaser Beat Ягода баблгам 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-bubble-berry-tune-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Bubble Berry Tune 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Ягода баблгам 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3256,7 +3255,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Bubble Berry Tune"
+    "Ягода баблгам"
    ],
    [
     "💧",
@@ -3268,13 +3267,13 @@ const P=[
  },
  {
   "id": 205,
-  "n": "Chaser Beat Grape Cherry 30 мл",
+  "n": "Chaser Beat Виноград вишня 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-beat-grape-cherry-30-ml.jpg",
-  "desc": "Рідина Chaser Beat Grape Cherry 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Beat Виноград вишня 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3284,7 +3283,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Grape Cherry"
+    "Виноград вишня"
    ],
    [
     "💧",
@@ -3352,13 +3351,13 @@ const P=[
  },
  {
   "id": 208,
-  "n": "Chaser Lux Berry Jelly 30 мл",
+  "n": "Chaser Lux Ягідне желе 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-berry-jelly-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Berry Jelly 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Ягідне желе 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3368,7 +3367,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Berry Jelly"
+    "Ягідне желе"
    ],
    [
     "💧",
@@ -3380,13 +3379,13 @@ const P=[
  },
  {
   "id": 209,
-  "n": "Chaser Lux Berry Needles 30 мл",
+  "n": "Chaser Lux Ягідний ліс 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-berry-needles-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Berry Needles 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Ягідний ліс 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3396,7 +3395,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Berry Needles"
+    "Ягідний ліс"
    ],
    [
     "💧",
@@ -3408,13 +3407,13 @@ const P=[
  },
  {
   "id": 210,
-  "n": "Chaser Lux Blackcurrant Lemon Peach 30 мл",
+  "n": "Chaser Lux Смородина лимон персик 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-blackcurrant-lemon-peach-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Blackcurrant Lemon Peach 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Смородина лимон персик 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3424,7 +3423,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Blackcurrant Lemon Peach"
+    "Смородина лимон персик"
    ],
    [
     "💧",
@@ -3436,13 +3435,13 @@ const P=[
  },
  {
   "id": 211,
-  "n": "Chaser Lux Cherry Lemon 30 мл",
+  "n": "Chaser Lux Вишня лимон 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-cherry-lemon-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Cherry Lemon 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Вишня лимон 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3452,7 +3451,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Cherry Lemon"
+    "Вишня лимон"
    ],
    [
     "💧",
@@ -3464,13 +3463,13 @@ const P=[
  },
  {
   "id": 212,
-  "n": "Chaser Lux Turbo Mint 30 мл",
+  "n": "Chaser Lux Турбо м’ята 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-turbo-mint-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Turbo Mint 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Турбо м’ята 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3480,7 +3479,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Turbo Mint"
+    "Турбо м’ята"
    ],
    [
     "💧",
@@ -3492,13 +3491,13 @@ const P=[
  },
  {
   "id": 213,
-  "n": "Chaser Lux Hibiscus Raspberry Grapefruit 30 мл",
+  "n": "Chaser Lux Гібіскус малина грейпфрут 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-hibiscus-raspberry-grapefruit-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Hibiscus Raspberry Grapefruit 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Гібіскус малина грейпфрут 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3508,7 +3507,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Hibiscus Raspberry Grapefruit"
+    "Гібіскус малина грейпфрут"
    ],
    [
     "💧",
@@ -3520,13 +3519,13 @@ const P=[
  },
  {
   "id": 214,
-  "n": "Chaser Lux Orangeade 30 мл",
+  "n": "Chaser Lux Апельсинад 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-orangeade-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Orangeade 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Апельсинад 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3536,7 +3535,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Orangeade"
+    "Апельсинад"
    ],
    [
     "💧",
@@ -3548,13 +3547,13 @@ const P=[
  },
  {
   "id": 215,
-  "n": "Chaser Lux Peach Tea 30 мл",
+  "n": "Chaser Lux Персиковий чай 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-peach-tea-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Peach Tea 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Персиковий чай 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3564,7 +3563,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Peach Tea"
+    "Персиковий чай"
    ],
    [
     "💧",
@@ -3576,13 +3575,13 @@ const P=[
  },
  {
   "id": 216,
-  "n": "Chaser Lux Peach Yogurt 30 мл",
+  "n": "Chaser Lux Персиковий йогурт 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-peach-yogurt-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Peach Yogurt 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Персиковий йогурт 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3592,7 +3591,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Peach Yogurt"
+    "Персиковий йогурт"
    ],
    [
     "💧",
@@ -3604,13 +3603,13 @@ const P=[
  },
  {
   "id": 217,
-  "n": "Chaser Lux Kiwi Passion Fruit Guava 30 мл",
+  "n": "Chaser Lux Ківі маракуйя гуава 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-kiwi-passion-fruit-guava-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Kiwi Passion Fruit Guava 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Ківі маракуйя гуава 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3620,7 +3619,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Kiwi Passion Fruit Guava"
+    "Ківі маракуйя гуава"
    ],
    [
     "💧",
@@ -3632,13 +3631,13 @@ const P=[
  },
  {
   "id": 218,
-  "n": "Chaser Lux Sangria 30 мл",
+  "n": "Chaser Lux Сангрія 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-lux-sangria-30-ml.jpg",
-  "desc": "Рідина Chaser Lux Sangria 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Lux Сангрія 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3648,7 +3647,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Sangria"
+    "Сангрія"
    ],
    [
     "💧",
@@ -3660,13 +3659,13 @@ const P=[
  },
  {
   "id": 219,
-  "n": "Chaser Special Mystery One 30 мл",
+  "n": "Chaser Special Таємничий 30 мл",
   "p": 280,
   "cat": "juice",
   "hit": false,
   "isNew": false,
   "img": "/img/chaser-special-mystery-one-30-ml.jpg",
-  "desc": "Рідина Chaser Special Mystery One 30 мл для POD-систем.",
+  "desc": "Рідина Chaser Special Таємничий 30 мл для POD-систем.",
   "specs": [
    [
     "🏷️",
@@ -3676,7 +3675,7 @@ const P=[
    [
     "🍓",
     "Смак",
-    "Mystery One"
+    "Таємничий"
    ],
    [
     "💧",
@@ -4333,7 +4332,7 @@ const P=[
  {
   "id": 238,
   "n": "Vaporesso Xros 5 Mini Mist Black",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": false,
   "isNew": false,
@@ -4380,7 +4379,7 @@ const P=[
  {
   "id": 239,
   "n": "Vaporesso Xros 5 Mini Flowing Blue",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": false,
   "isNew": false,
@@ -4427,7 +4426,7 @@ const P=[
  {
   "id": 240,
   "n": "Vaporesso Xros 5 Mini Carbon Black",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": false,
   "isNew": false,
@@ -4474,7 +4473,7 @@ const P=[
  {
   "id": 241,
   "n": "Vaporesso Xros 5 Mini Flowing Pink",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": false,
   "isNew": false,
@@ -4521,7 +4520,7 @@ const P=[
  {
   "id": 242,
   "n": "Vaporesso Xros 5 Mini Cristal Pastel",
-  "p": 810,
+  "p": 820,
   "cat": "xros5",
   "hit": false,
   "isNew": false,
@@ -4736,7 +4735,7 @@ const P=[
  {
   "id": 247,
   "n": "Снюс Cuba 30 мг Ice Fruit",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,
@@ -4763,7 +4762,7 @@ const P=[
  {
   "id": 248,
   "n": "Снюс Cuba 30 мг Ice Berry",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,
@@ -4790,7 +4789,7 @@ const P=[
  {
   "id": 249,
   "n": "Снюс Cuba 150 мг Red Storm",
-  "p": 259,
+  "p": 300,
   "cat": "snus",
   "hit": false,
   "isNew": false,

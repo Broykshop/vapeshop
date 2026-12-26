@@ -124,7 +124,7 @@
         "name": "Скільки коштує Xros 5 Mini в Україні?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Xros 5 Mini коштує від 810 грн у Broyk Shop. Є різні кольори: Carbon Black, Flowing Pink, Pastel."
+          "text": "Xros 5 Mini коштує від 820 грн у Broyk Shop. Є різні кольори: Carbon Black, Flowing Pink, Pastel."
         }
       }
     ]
@@ -389,6 +389,14 @@ img{-webkit-user-drag:none}
 .fbar::-webkit-scrollbar{display:none}
 .fbtn{flex-shrink:0;padding:10px 18px;border:1px solid var(--line);border-radius:2px;background:var(--hover);color:var(--t2);font:700 13px var(--font);cursor:pointer;transition:.25s var(--ease)}
 .fbtn:hover{border-color:var(--line2)}
+.lbar{display:none;gap:8px;padding:0 var(--pad) 10px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.lbar::-webkit-scrollbar{display:none}
+.lchip{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg3);color:var(--t2);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:.25s var(--ease);white-space:nowrap}
+.lchip:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.lchip i{font-style:normal;font-size:10.5px;color:var(--t3);border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+.lchip.on{border-color:var(--green);color:var(--green);box-shadow:0 8px 22px -12px var(--glow)}
+.lchip.on i{color:var(--green);border-color:var(--green)}
+.lchip.zero{opacity:.5}
 .fbtn.on{background:var(--grad);color:var(--ink);border-color:transparent;box-shadow:0 8px 22px -8px var(--glow)}
 .sinput-wrap{position:relative;margin:0 var(--pad) 14px}
 .sinput{width:100%;padding:14px 18px 14px 46px;border-radius:2px;border:1px solid var(--line2);background:var(--bg3);color:var(--text);font:500 15px var(--font);outline:none;transition:.25s var(--ease)}
@@ -977,6 +985,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   <div class="mi" onclick="openCat('snus','Снюс')">Снюс</div>
   <div class="mi" onclick="openFaq()">FAQ</div>
   <div class="mi" onclick="closeMenu();ttyOpen()">&gt;_ Термінал</div>
+  <div class="mi" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram</div>
   <div class="mi" onclick="window.open('https://t.me/perexodnikvape')">Telegram</div>
 </div>
 
@@ -995,7 +1004,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <p class="hero-sub">Vaporesso Xros, рідини Chaser, картриджі та снюс. Відправляємо Новою Поштою або передаємо особисто у Вінниці.</p>
       <div class="hero-cta">
         <button class="btn-primary" onclick="document.getElementById('cats-sec').scrollIntoView({behavior:'smooth',block:'start'})">Дивитись каталог →</button>
-        <button class="btn-ghost" onclick="window.open('https://t.me/BroykVapeshop')">Telegram</button>
+        <button class="btn-ghost" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram</button>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>1–3 дні</b><span>Нова Пошта по Україні</span></div>
@@ -1117,7 +1126,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     </div>
     <div class="footer-btns">
       <button class="footer-btn" onclick="window.open('https://t.me/perexodnikvape')">Telegram</button>
-      <button class="footer-btn" onclick="window.open('https://t.me/BroykVapeshop')">Замовлення</button>
+      <button class="footer-btn" onclick="window.open('https://t.me/Broyksellerbot')">Замовлення</button>
     </div>
     <div class="footer-copy">© 2026 BroykShop. Всі права захищені.</div>
     <div class="stamp">[ <b>BROYK_SHOP</b> // VINNYTSIA // UA ]</div>
@@ -1153,7 +1162,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <span class="subcat-arr">›</span>
     </div>
     <div class="subcat" onclick="openCat('xros5','Xros 5 Mini')">
-      <div><div class="t1">Xros 5 Mini</div><div class="t2">від 810 грн • 1500mAh</div></div>
+      <div><div class="t1">Xros 5 Mini</div><div class="t2">від 820 грн • 1500mAh</div></div>
       <span class="subcat-arr">›</span>
     </div>
     <div class="subcat" onclick="openCat('xros4','Xros 4 Mini')">
@@ -1195,6 +1204,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 <div id="products" style="display:none">
   <button class="back-btn" id="back-prod" onclick="backProd()">‹ Назад</button>
   <div class="fs-title" id="prod-title"></div>
+  <div class="lbar" id="lbar"></div>
   <div class="fbar">
     <button class="fbtn on" id="f-all" onclick="setF('all')">Всі</button>
     <button class="fbtn" id="f-hit" onclick="setF('hit')">Хіт</button>
@@ -1326,6 +1336,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <input class="cinput" id="ophone" placeholder="Номер телефону" type="tel">
     <label class="save-row"><input type="checkbox" id="saveDel"> Зберегти дані доставки</label>
     <button class="order-btn" onclick="sendOrder()">Оформити замовлення</button>
+    <button class="close-btn" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram-боті</button>
     <button class="close-btn" onclick="closeCart()">Закрити</button>
   </div>
 </div>
@@ -1416,7 +1427,11 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   </div>
 </div>
 
-
+<!-- MASCOT -->
+<div id="mascot-wrap">
+  <div id="mascot-stack"></div>
+  <img id="mascot-img" src="mascot.png" alt="Помічник Broyk" draggable="false">
+</div>
 
   
 <!-- BOTTOM NAV -->
@@ -1626,7 +1641,7 @@ const P_OLD=[
 
 let cart=[],wish=[],reviews={},ratings={},orderHist=[];
 let cu=null,users=[];
-let curCat="",curF="all",fromPods=false;
+let curCat="",curF="all",curL="all",fromPods=false;
 let dp=null,dqty=1,dstar=0;
 let delMode="nova",selTime="",discount=0;
 let selCity="",cityT=null,branchT=null;
@@ -1715,13 +1730,13 @@ function setSideNav(name){
 function goHome(){hideAll();document.getElementById("home").style.display="block";setNav("home");setSideNav("home");scrollTo(0,0);closeMenu();}
 function goPods(){hideAll();let e=document.getElementById("pods");e.style.display="block";setSideNav("pods");scrollTo(0,0);closeMenu();}
 function openCat(cat,title){
-  curCat=cat;curF="all";fromPods=["xros6","xros6full","xros5","xros4","xrosmini","xros5nano","xros3mini","xrospro","xros5full","vincise"].includes(cat);
+  curCat=cat;curF="all";curL="all";fromPods=["xros6","xros6full","xros5","xros4","xrosmini","xros5nano","xros3mini","xrospro","xros5full","vincise"].includes(cat);
   hideAll();let el=document.getElementById("products");el.style.display="block";
   document.getElementById("prod-title").innerText=title;
   document.getElementById("sinput").value="";
   document.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));
   document.getElementById("f-all").classList.add("on");
-  renderProds(cat);scrollTo(0,0);closeMenu();
+  renderLines(cat);renderProds(cat);scrollTo(0,0);closeMenu();
   let smap={"juice":"juice","cartridge":"cart","snus":"pods","xros6":"pods","xros6full":"pods","xros5":"pods","xros4":"pods","xrosmini":"pods","xros5nano":"pods","xros3mini":"pods","xrospro":"pods","xros5full":"pods","vincise":"pods"};
   setSideNav(smap[cat]||"");
 }
@@ -1769,14 +1784,39 @@ function applyF0(list){
   return list;
 }
 function setF(f){curF=f;document.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));document.getElementById("f-"+f).classList.add("on");renderProds(curCat);}
+var LINES=[["pods","For Pods"],["beat","Beat"],["lux","Lux"],["mix","Mix"],["black","Black"],["xmas","Christmas"],["ultra","Ultra 10 мл"],["special","Special"],["elfliq","ELFLIQ"]];
+function lineOf(p){
+  let n=p.n;
+  if(/^ELFLIQ/i.test(n))return"elfliq";
+  if(/Chaser Beat /.test(n))return"beat";
+  if(/Chaser Lux /.test(n))return"lux";
+  if(/Chaser Mix /.test(n))return"mix";
+  if(/Chaser Black /.test(n))return"black";
+  if(/Chaser Christmas /.test(n))return"xmas";
+  if(/Chaser Ultra /.test(n))return"ultra";
+  if(/Chaser Special /.test(n))return"special";
+  return"pods";
+}
+function renderLines(cat){
+  let b=document.getElementById("lbar");if(!b)return;
+  if(cat!=="juice"){b.style.display="none";b.innerHTML="";return;}
+  let all=P.filter(p=>p.cat==="juice");
+  let rows=LINES.map(([k,t])=>{let l=all.filter(p=>lineOf(p)===k);return{k,t,n:l.filter(p=>!p.oos).length,tot:l.length};}).filter(r=>r.tot>0);
+  rows.sort((a,b)=>(b.n>0)-(a.n>0));
+  let ins=all.filter(p=>!p.oos).length;
+  b.innerHTML=`<button class="lchip${curL==="all"?" on":""}" onclick="setL('all')">Всі лінійки <i>${ins}</i></button>`+rows.map(r=>`<button class="lchip${curL===r.k?" on":""}${r.n?"":" zero"}" onclick="setL('${r.k}')">${r.t} <i>${r.n}</i></button>`).join("");
+  b.style.display="flex";
+}
+function setL(k){curL=k;renderLines(curCat);document.getElementById("sinput").value="";renderProds(curCat);}
+function inLine(p){return curCat!=="juice"||curL==="all"||lineOf(p)===curL;}
 function renderProds(cat){
   let el=document.getElementById("pgrid");
-  let list=applyF(P.filter(p=>p.cat===cat));
+  let list=applyF(P.filter(p=>p.cat===cat&&inLine(p)));
   el.innerHTML=list.length?list.map((p,i)=>cardH(p,i)).join(""):'<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--t3)">&gt; ls: товари незабаром</div>';
 }
 function searchInCat(){
   let q=document.getElementById("sinput").value.toLowerCase();
-  let list=applyF(P.filter(p=>p.cat===curCat&&p.n.toLowerCase().includes(q)));
+  let list=applyF(P.filter(p=>p.cat===curCat&&inLine(p)&&p.n.toLowerCase().includes(q)));
   document.getElementById("pgrid").innerHTML=list.map(cardH).join("");
 }
 function cardH(p,i=0){
