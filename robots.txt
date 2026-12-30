@@ -3,3 +3,4 @@ Allow: /
 Disallow: /?id=
 
 Sitemap: https://broykshop.store/sitemap.xml
+
