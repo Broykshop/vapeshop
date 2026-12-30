@@ -65,7 +65,7 @@
       "latitude": "49.2328",
       "longitude": "28.4682"
     },
-    "openingHours": "Mo-Su 14:30-17:30",
+    "openingHours": "Mo-Su 15:20-17:20",
     "priceRange": "₴₴",
     "servesCuisine": "",
     "hasMap": "https://maps.google.com/?q=Вінниця",
@@ -680,7 +680,15 @@ img{-webkit-user-drag:none}
 .cf{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:2px;animation:cfFall linear forwards}
 @keyframes cfFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-
+/* ── МАСКОТ ── */
+#mascot-wrap{position:fixed;bottom:100px;right:14px;width:120px;height:auto;z-index:4000;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5));animation:mascotFloat 3.2s ease-in-out infinite}
+#mascot-wrap.dragging{animation:none;cursor:grabbing}
+#mascot-wrap img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mascot-bounce{animation:mascotBounce .4s ease !important}
+@keyframes mascotBounce{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+#mascot-stack{position:absolute;inset:0;pointer-events:none}
+@media(max-width:899px){#mascot-wrap{width:76px !important;bottom:96px !important;right:8px !important;opacity:.9 !important}}
 
 /* ═══════════ ДЕСКТОП (900px+) ═══════════ */
 @media(min-width:900px){
@@ -903,6 +911,16 @@ body.light .sc-note{color:#000;border-color:#000}
 @keyframes glScr{0%{transform:none}15%{transform:translate(-6px,2px);filter:drop-shadow(4px 0 0 #fff)}30%{transform:translate(5px,-2px);filter:drop-shadow(-4px 0 0 var(--green))}45%{transform:translate(-3px,0)}60%{transform:translate(3px,1px)}100%{transform:none;filter:none}}
 body.gl #success-screen{animation:glScr .7s steps(2) 1}
 @media(prefers-reduced-motion:reduce){body.gl #success-screen{animation:none}}
+
+/* ГРАФІК ВИДАЧІ */
+.sched{margin:18px 0 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
+.sched h2{font-size:15px;margin:0 0 10px;color:var(--green);font-weight:700;letter-spacing:.3px}
+.sched-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
+.sched-row:first-of-type{border-top:0}
+.sched-row b{color:var(--text)}.sched-row span{color:var(--green);white-space:nowrap}
+.sched-note{margin-top:10px;font-size:13px;color:var(--t2);line-height:1.5}
+.sched-off{margin-top:6px;font-size:13px;color:var(--t2)}
+.pk-warn{font-size:13px;color:var(--t2);margin:6px 0 10px;line-height:1.45}
 </style>
 <script src="/catalog.js"></script>
 </head>
@@ -975,6 +993,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   <div class="mi" onclick="openCat('juice','Рідини (Жижи)')">Жижи</div>
   <div class="mi" onclick="openCat('cartridge','Картриджі')">Картриджі</div>
   <div class="mi" onclick="openCat('snus','Снюс')">Снюс</div>
+  <div class="mi" onclick="goHome();setTimeout(function(){document.getElementById('schedule').scrollIntoView({behavior:'smooth',block:'start'})},200)">Графік видачі</div>
   <div class="mi" onclick="openFaq()">FAQ</div>
   <div class="mi" onclick="closeMenu();ttyOpen()">&gt;_ Термінал</div>
   <div class="mi" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram</div>
@@ -1001,10 +1020,15 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div class="hero-stats">
         <div class="hstat"><b>1–3 дні</b><span>Нова Пошта по Україні</span></div>
         <div class="hstat"><b>14 днів</b><span>гарантія на поди</span></div>
-        <div class="hstat"><b>4 точки</b><span>самовивіз у Вінниці</span></div>
+        <div class="hstat"><b>3 точки</b><span>самовивіз у Вінниці</span></div>
       </div>
     </div>
     <div class="hero-visual" id="hero-visual"></div>
+  </section>
+
+  <section class="sched" id="schedule">
+    <h2>&gt; графік видачі · Вінниця</h2>
+    <div id="sched-body"></div>
   </section>
 
   <div class="banner-wrap">
@@ -1084,7 +1108,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     </p>
 
     <p style="margin-bottom:12px">
-      Якщо ви шукаєте надійний вейпшоп з доставкою по всій Україні — ви знайшли його. Ми відправляємо замовлення Новою Поштою в будь-яке місто країни. Зазвичай посилка приходить протягом 1–3 робочих днів. Для жителів Вінниці є зручний варіант — самовивіз у кількох точках міста щодня з 14:30 до 17:30.
+      Якщо ви шукаєте надійний вейпшоп з доставкою по всій Україні — ви знайшли його. Ми відправляємо замовлення Новою Поштою в будь-яке місто країни. Зазвичай посилка приходить протягом 1–3 робочих днів. Для жителів Вінниці є зручний варіант — самовивіз у трьох точках міста щодня з 15:20 до 17:20 (замовлення на сьогодні — до 14:20).
     </p>
 
     <p style="margin-bottom:12px">
@@ -1308,21 +1332,13 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div id="blist"></div>
     </div>
     <div id="del-pick" style="display:none">
+      <div class="sec-lbl">День</div>
+      <div class="tgrid" id="pk-days"></div>
+      <div class="pk-warn" id="pk-warn"></div>
       <div class="sec-lbl">Точка зустрічі</div>
-      <label class="pp" id="pp0"><input type="radio" name="pp" value="АТБ Космонавтів"> АТБ Космонавтів</label>
-      <label class="pp" id="pp1"><input type="radio" name="pp" value="АТБ Юності"> АТБ Юності</label>
-      <label class="pp" id="pp2"><input type="radio" name="pp" value="ТЦ Тавер"> ТЦ Тавер</label>
-      <label class="pp" id="pp3"><input type="radio" name="pp" value="ТЦ Поділля"> ТЦ Поділля</label>
-      <div class="sec-lbl">Час (14:30 – 17:30)</div>
-      <div class="tgrid">
-        <div class="tchip" onclick="pickTime(this)">14:30</div>
-        <div class="tchip" onclick="pickTime(this)">15:00</div>
-        <div class="tchip" onclick="pickTime(this)">15:30</div>
-        <div class="tchip" onclick="pickTime(this)">16:00</div>
-        <div class="tchip" onclick="pickTime(this)">16:30</div>
-        <div class="tchip" onclick="pickTime(this)">17:00</div>
-        <div class="tchip" onclick="pickTime(this)">17:30</div>
-      </div>
+      <div id="pk-points"></div>
+      <div class="sec-lbl" id="pk-tl">Час</div>
+      <div class="tgrid" id="pk-times"></div>
     </div>
     <input class="cinput" id="oname" placeholder="Ім'я та прізвище">
     <input class="cinput" id="ophone" placeholder="Номер телефону" type="tel">
@@ -1842,7 +1858,7 @@ function toggleW(id,btn){
 
 const FAQS=[
   ["Як зробити замовлення?","Оберіть товар → 'До кошика' → заповніть форму → 'Оформити'. Замовлення прийде нам автоматично!"],
-  ["Яка доставка?","Нова пошта по всій Україні. Самовивіз у Вінниці 14:30–17:30 у 4 точках."],
+  ["Яка доставка?","Нова пошта по всій Україні. Самовивіз у Вінниці щодня 15:20–17:20 у 3 точках. Замовлення на сьогодні приймаємо до 14:20, після цього — на наступний день. 31.12 та 01.01 — вихідні."],
   ["Скільки часу займає доставка?","Нова пошта: 1–3 дні. Самовивіз: в день замовлення."],
   ["Чи є гарантія на поди?","Так, 14 днів при заводському дефекті."],
   ["Який нікотин у жижах?","Сольовий нікотин 65 мг, об'єм 30 мл."],
@@ -2149,6 +2165,7 @@ function setDel(m){
   document.getElementById("dt-pick").classList.toggle("on",m==="pick");
   document.getElementById("del-nova").style.display=m==="nova"?"block":"none";
   document.getElementById("del-pick").style.display=m==="pick"?"block":"none";
+  if(m==="pick")pkRender();
 }
 function pickTime(el){document.querySelectorAll(".tchip").forEach(t=>t.classList.remove("on"));el.classList.add("on");selTime=el.innerText;}
 
@@ -2380,6 +2397,84 @@ function loadDelData(){
   try{let d=JSON.parse(localStorage.getItem("bs_del")||"null");if(!d)return;let n=document.getElementById("oname"),ph=document.getElementById("ophone"),c=document.getElementById("city"),b=document.getElementById("branch");if(n&&d.n)n.value=d.n;if(ph&&d.ph)ph.value=d.ph;if(c&&d.city)c.value=d.city;if(b&&d.branch)b.value=d.branch;let s=document.getElementById("saveDel");if(s)s.checked=true;}catch(e){}
 }
 
+/* === ГРАФІК ВИДАЧІ + синхронізація з ботом (stock.json) === */
+let PK={"points": [{"name": "Кінцева Вишеньки", "hint": "Плаза", "from": "15:20", "to": "15:50"}, {"name": "Магігранд", "hint": "вулиця Мака", "from": "16:00", "to": "16:30"}, {"name": "Урожай", "hint": "перехід", "from": "16:50", "to": "17:20"}], "step": 10, "lead": 30, "cutoff": "14:20", "daysAhead": 2, "daysOff": [], "datesOff": ["2026-12-31", "2027-01-01"]};
+let pkDayIdx=0,pkPtIdx=-1;
+const PK_WD=["Понеділок","Вівторок","Середа","Четвер","Пʼятниця","Субота","Неділя"];
+function p2(n){return (n<10?"0":"")+n;}
+function kNow(){const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Kyiv",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>+f.find(x=>x.type===t).value;return{y:g("year"),m:g("month"),d:g("day"),h:g("hour")%24,mi:g("minute")};}
+function kAdd(o,n){const t=new Date(Date.UTC(o.y,o.m-1,o.d+n));return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};}
+function kIso(o){return o.y+"-"+p2(o.m)+"-"+p2(o.d);}
+function kWd(o){return (new Date(Date.UTC(o.y,o.m-1,o.d)).getUTCDay()+6)%7;}
+function hm(t){const a=t.split(":");return +a[0]*60+ +a[1];}
+function pkIsOff(d){return PK.daysOff.includes(kWd(d))||PK.datesOff.includes(kIso(d));}
+function pkSlots(day,i){
+  const n=kNow(),isToday=kIso(day)===kIso(n),pt=PK.points[i],out=[];
+  const earliest=isToday?n.h*60+n.mi+PK.lead:-1;
+  for(let t=hm(pt.from);t<=hm(pt.to);t+=PK.step){if(t>=earliest)out.push(p2(Math.floor(t/60))+":"+p2(t%60));}
+  return out;
+}
+function pkPoints(day){
+  const n=kNow();
+  if(pkIsOff(day))return[];
+  if(kIso(day)===kIso(n)&&n.h*60+n.mi>=hm(PK.cutoff))return[];
+  return PK.points.map((_,i)=>i).filter(i=>pkSlots(day,i).length);
+}
+function pkDays(){
+  const n=kNow(),out=[];
+  for(let i=0;i<15&&out.length<PK.daysAhead+1;i++){const d=kAdd(n,i);if(pkPoints(d).length)out.push(d);}
+  return out;
+}
+function pkLabel(d){
+  const n=kNow(),dd=p2(d.d)+"."+p2(d.m);
+  if(kIso(d)===kIso(n))return "Сьогодні · "+dd;
+  if(kIso(d)===kIso(kAdd(n,1)))return "Завтра · "+dd;
+  return PK_WD[kWd(d)]+" · "+dd;
+}
+function pkOffNote(){
+  const t=kIso(kNow()),ds=PK.datesOff.filter(x=>x>=t).sort().map(x=>x.slice(8,10)+"."+x.slice(5,7));
+  return ds.length?"🎄 Не працюємо: "+ds.join(" та ")+".":"";
+}
+function pkRender(){
+  const days=pkDays(),dEl=document.getElementById("pk-days"),pEl=document.getElementById("pk-points"),tEl=document.getElementById("pk-times"),w=document.getElementById("pk-warn");
+  if(!dEl)return;
+  selTime="";
+  const n=kNow(),late=n.h*60+n.mi>=hm(PK.cutoff);
+  w.innerHTML="⏰ Замовлення на сьогодні приймаємо до <b>"+PK.cutoff+"</b>"+(late?" — на сьогодні вже закрито, оберіть інший день":", після цього — на наступний день")+"."+(pkOffNote()?"<br>"+pkOffNote():"");
+  if(!days.length){dEl.innerHTML="";pEl.innerHTML='<div class="pk-warn">На найближчі дні вільного часу немає. Напишіть нам у Telegram — домовимось.</div>';tEl.innerHTML="";return;}
+  if(pkDayIdx>=days.length)pkDayIdx=0;
+  dEl.innerHTML=days.map((d,i)=>'<div class="tchip'+(i===pkDayIdx?" on":"")+'" onclick="pkSetDay('+i+')">'+pkLabel(d)+"</div>").join("");
+  const day=days[pkDayIdx],pts=pkPoints(day);
+  if(!pts.includes(pkPtIdx))pkPtIdx=-1;
+  pEl.innerHTML=pts.map(i=>{const p=PK.points[i];return '<label class="pp"><input type="radio" name="pp" value="📍 '+p.name+" ("+p.hint+')"'+(i===pkPtIdx?" checked":"")+' onchange="pkSetPt('+i+')"> 📍 '+p.name+" ("+p.hint+") · "+p.from+"–"+p.to+"</label>";}).join("");
+  document.getElementById("pk-tl").style.display=pkPtIdx<0?"none":"block";
+  tEl.innerHTML=pkPtIdx<0?"":pkSlots(day,pkPtIdx).map(t=>'<div class="tchip" onclick="pkTime(this)">'+t+"</div>").join("");
+}
+function pkSetDay(i){pkDayIdx=i;pkPtIdx=-1;pkRender();}
+function pkSetPt(i){pkPtIdx=i;pkRender();}
+function pkTime(el){document.querySelectorAll("#pk-times .tchip").forEach(t=>t.classList.remove("on"));el.classList.add("on");const d=pkDays()[pkDayIdx];selTime=pkLabel(d)+" о "+el.innerText;}
+function renderSched(){
+  const b=document.getElementById("sched-body");if(!b)return;
+  let h=PK.points.map(p=>'<div class="sched-row"><b>📍 '+p.name+" ("+p.hint+")</b><span>"+p.from+" – "+p.to+"</span></div>").join("");
+  h+='<div class="sched-note">Самовивіз щодня. Замовлення на сьогодні приймаємо до <b>'+PK.cutoff+"</b>, після цього — на наступний день. Оформлюйте через кошик або в Telegram-боті.</div>";
+  const o=pkOffNote();if(o)h+='<div class="sched-off">'+o+"</div>";
+  b.innerHTML=h;
+}
+async function siteSync(){
+  try{
+    const r=await fetch("/stock.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return;
+    const j=await r.json();
+    if(Array.isArray(j.oos)){const s=new Set(j.oos);P.forEach(p=>{p.oos=s.has(p.id);});}
+    if(j.pickup&&Array.isArray(j.pickup.points)&&j.pickup.points.length)PK=Object.assign(PK,j.pickup);
+    renderSched();initHits();renderRecent();
+    if(curCat&&document.getElementById("pgrid")){try{renderLines(curCat);}catch(e){}renderProds(curCat);}
+    if(delMode==="pick")pkRender();
+  }catch(e){}
+}
+setInterval(siteSync,300000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)siteSync();});
+
 ld();
 updAcBtn();
 updCount();
@@ -2389,6 +2484,8 @@ initHits();
 initHeroVisual();
 renderRecent();
 initPTR();
+renderSched();
+siteSync();
 
 /* БАГ 3 ВИПРАВЛЕНО: залишено тільки один обробник для radio кнопок */
 document.querySelectorAll('input[name="pp"]').forEach(r=>{

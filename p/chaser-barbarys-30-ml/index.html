@@ -79,7 +79,7 @@ footer a{color:var(--mute)}
 <div class="stock"><b>Немає в наявності</b> · доставка Новою поштою або самовивіз у Вінниці</div>
 <div class="btns">
 <button class="btn main" id="add" type="button" disabled style="opacity:.5;cursor:not-allowed">Немає в наявності</button>
-<a class="btn" href="https://t.me/BroykVapeshop" rel="noopener">Замовити в Telegram</a>
+<a class="btn" href="https://t.me/Broyksellerbot?start=p194" rel="noopener">Замовити в Telegram</a>
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
 <h2>Опис</h2>
@@ -91,7 +91,7 @@ footer a{color:var(--mute)}
 </div>
 </article>
 </main>
-<footer><div class="in">Broyk Shop — вейп-магазин у Вінниці. Доставка Новою поштою по Україні та самовивіз у Вінниці щодня з 14:30 до 17:30. Товар містить нікотин, продаж лише особам від 18 років. <a href="/">Повернутися до магазину</a></div></footer>
+<footer><div class="in">Broyk Shop — вейп-магазин у Вінниці. Доставка Новою поштою по Україні та самовивіз у Вінниці щодня з 15:20 до 17:20 (замовлення на сьогодні — до 14:20; 31.12 та 01.01 — вихідні). Товар містить нікотин, продаж лише особам від 18 років. <a href="/">Повернутися до магазину</a></div></footer>
 <script>
 document.getElementById('add').addEventListener('click',function(){
   var msg=document.getElementById('msg');
@@ -107,6 +107,18 @@ document.getElementById('add').addEventListener('click',function(){
     msg.innerHTML='Не вдалося додати. <a href="/">Відкрийте магазин</a> або напишіть у Telegram.';
   }
 });
+</script>
+<script>
+(function(){try{
+var sku=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).sku;
+fetch('/stock.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!Array.isArray(j.oos))return;
+var oos=j.oos.indexOf(+sku)>=0,b=document.getElementById('add'),st=document.querySelector('.stock');
+if(!b||!st)return;
+if(oos){b.disabled=true;b.style.opacity='.5';b.style.cursor='not-allowed';b.textContent='Немає в наявності';st.innerHTML='<b>Немає в наявності</b> · доставка Новою поштою або самовивіз у Вінниці';}
+else{b.disabled=false;b.style.opacity='';b.style.cursor='';b.textContent='До кошика';st.innerHTML='В наявності · доставка Новою поштою або самовивіз у Вінниці';}
+}).catch(function(){});
+}catch(e){}})();
 </script>
 </body>
 </html>
