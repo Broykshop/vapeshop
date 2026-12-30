@@ -921,6 +921,20 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 .sched-note{margin-top:10px;font-size:13px;color:var(--t2);line-height:1.5}
 .sched-off{margin-top:6px;font-size:13px;color:var(--t2)}
 .pk-warn{font-size:13px;color:var(--t2);margin:6px 0 10px;line-height:1.45}
+
+/* ДОВІРА: як це працює, гарантія, відгуки */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 6px}
+.tcard{border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
+.tcard h2{font-size:15px;margin:0 0 10px;color:var(--green);font-weight:700;letter-spacing:.3px}
+.tcard ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:var(--t2)}
+.tcard p{margin:0;font-size:14px;line-height:1.6;color:var(--t2)}
+.tcard b{color:var(--text)}
+#revs-sec{display:none;margin:12px 0 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
+#revs-sec h2{font-size:15px;margin:0 0 4px;color:var(--green);font-weight:700;letter-spacing:.3px}
+.rv-sum{font-size:13px;color:var(--t2);margin-bottom:10px}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rv-card{border:1px dashed var(--line2);border-radius:var(--r);padding:12px 14px;font-size:14px;line-height:1.5;color:var(--t2)}
+.rv-card .st{color:var(--green);letter-spacing:2px}.rv-card b{color:var(--text)}.rv-card small{display:block;margin-top:6px;color:var(--t3)}
 </style>
 <script src="/catalog.js"></script>
 </head>
@@ -1031,6 +1045,26 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div id="sched-body"></div>
   </section>
 
+  <div class="trust">
+    <section class="tcard" id="how">
+      <h2>&gt; як це працює</h2>
+      <ol>
+        <li>Оберіть товар на сайті або в Telegram-боті.</li>
+        <li>Виберіть день, точку та час зустрічі у Вінниці.</li>
+        <li>Менеджер підтверджує замовлення. Ви забираєте його на точці та платите на місці — <b>готівкою</b> (карти не приймаємо). Нагадаємо за годину.</li>
+      </ol>
+    </section>
+    <section class="tcard" id="warranty">
+      <h2>&gt; гарантія та обмін</h2>
+      <p><b>14 днів гарантії</b> на поди при заводському дефекті. Якщо щось не так — напишіть менеджеру в Telegram, ми все перевіримо. Продаж лише особам від 18 років.</p>
+    </section>
+  </div>
+  <section id="revs-sec">
+    <h2>&gt; відгуки клієнтів</h2>
+    <div class="rv-sum" id="rv-sum"></div>
+    <div class="rv-grid" id="rv-grid"></div>
+  </section>
+
   <div class="banner-wrap">
     <div class="banner-track" id="btrack">
       <div class="bslide b0">
@@ -1060,7 +1094,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div class="timer-val" id="timer">--:--:--</div>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 4 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 4 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span></div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 3 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 3 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span></div></div>
 
   <div class="sec" id="cats-sec">
     <div class="sec-head"><div class="sec-title">Категорії</div></div>
@@ -1858,6 +1892,7 @@ function toggleW(id,btn){
 
 const FAQS=[
   ["Як зробити замовлення?","Оберіть товар → 'До кошика' → заповніть форму → 'Оформити'. Замовлення прийде нам автоматично!"],
+  ["Як оплатити?","Оплата готівкою при отриманні замовлення на точці. Карти ми не приймаємо."],
   ["Яка доставка?","Нова пошта по всій Україні. Самовивіз у Вінниці щодня 15:20–17:20 у 3 точках. Замовлення на сьогодні приймаємо до 14:20, після цього — на наступний день. 31.12 та 01.01 — вихідні."],
   ["Скільки часу займає доставка?","Нова пошта: 1–3 дні. Самовивіз: в день замовлення."],
   ["Чи є гарантія на поди?","Так, 14 днів при заводському дефекті."],
@@ -2456,9 +2491,17 @@ function pkTime(el){document.querySelectorAll("#pk-times .tchip").forEach(t=>t.c
 function renderSched(){
   const b=document.getElementById("sched-body");if(!b)return;
   let h=PK.points.map(p=>'<div class="sched-row"><b>📍 '+p.name+" ("+p.hint+")</b><span>"+p.from+" – "+p.to+"</span></div>").join("");
-  h+='<div class="sched-note">Самовивіз щодня. Замовлення на сьогодні приймаємо до <b>'+PK.cutoff+"</b>, після цього — на наступний день. Оформлюйте через кошик або в Telegram-боті.</div>";
+  h+='<div class="sched-note">Самовивіз щодня, оплата готівкою при отриманні. Замовлення на сьогодні приймаємо до <b>'+PK.cutoff+"</b>, після цього — на наступний день. Оформлюйте через кошик або в Telegram-боті.</div>";
   const o=pkOffNote();if(o)h+='<div class="sched-off">'+o+"</div>";
   b.innerHTML=h;
+}
+function escH(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderReviews(R){
+  const sec=document.getElementById("revs-sec");if(!sec)return;
+  if(!R||!R.items||!R.items.length){sec.style.display="none";return;}
+  sec.style.display="block";
+  document.getElementById("rv-sum").innerHTML=(R.count>=3?"Середня оцінка: <b>"+R.avg+" / 5</b> · ":"")+"Відгуків: <b>"+R.count+"</b>. Показуємо відгуки реальних покупців.";
+  document.getElementById("rv-grid").innerHTML=R.items.map(x=>'<div class="rv-card"><span class="st">'+"★".repeat(x.r)+"☆".repeat(5-x.r)+"</span><br>"+escH(x.t)+"<small><b>"+escH(x.n)+"</b>"+(x.d?" · "+escH(x.d):"")+"</small></div>").join("");
 }
 async function siteSync(){
   try{
@@ -2467,7 +2510,7 @@ async function siteSync(){
     const j=await r.json();
     if(Array.isArray(j.oos)){const s=new Set(j.oos);P.forEach(p=>{p.oos=s.has(p.id);});}
     if(j.pickup&&Array.isArray(j.pickup.points)&&j.pickup.points.length)PK=Object.assign(PK,j.pickup);
-    renderSched();initHits();renderRecent();
+    renderSched();renderReviews(j.reviews);initHits();renderRecent();
     if(curCat&&document.getElementById("pgrid")){try{renderLines(curCat);}catch(e){}renderProds(curCat);}
     if(delMode==="pick")pkRender();
   }catch(e){}
