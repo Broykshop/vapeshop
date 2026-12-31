@@ -680,15 +680,6 @@ img{-webkit-user-drag:none}
 .cf{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:2px;animation:cfFall linear forwards}
 @keyframes cfFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-/* ── МАСКОТ ── */
-#mascot-wrap{position:fixed;bottom:100px;right:14px;width:120px;height:auto;z-index:4000;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5));animation:mascotFloat 3.2s ease-in-out infinite}
-#mascot-wrap.dragging{animation:none;cursor:grabbing}
-#mascot-wrap img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
-@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.mascot-bounce{animation:mascotBounce .4s ease !important}
-@keyframes mascotBounce{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
-#mascot-stack{position:absolute;inset:0;pointer-events:none}
-@media(max-width:899px){#mascot-wrap{width:76px !important;bottom:96px !important;right:8px !important;opacity:.9 !important}}
 
 /* ═══════════ ДЕСКТОП (900px+) ═══════════ */
 @media(min-width:900px){
