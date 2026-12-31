@@ -680,6 +680,15 @@ img{-webkit-user-drag:none}
 .cf{position:fixed;pointer-events:none;z-index:99999;width:8px;height:8px;border-radius:2px;animation:cfFall linear forwards}
 @keyframes cfFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
+/* ── МАСКОТ ── */
+#mascot-wrap{position:fixed;bottom:100px;right:14px;width:120px;height:auto;z-index:4000;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5));animation:mascotFloat 3.2s ease-in-out infinite}
+#mascot-wrap.dragging{animation:none;cursor:grabbing}
+#mascot-wrap img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mascot-bounce{animation:mascotBounce .4s ease !important}
+@keyframes mascotBounce{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+#mascot-stack{position:absolute;inset:0;pointer-events:none}
+@media(max-width:899px){#mascot-wrap{width:76px !important;bottom:96px !important;right:8px !important;opacity:.9 !important}}
 
 /* ═══════════ ДЕСКТОП (900px+) ═══════════ */
 @media(min-width:900px){
@@ -904,7 +913,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 @media(prefers-reduced-motion:reduce){body.gl #success-screen{animation:none}}
 
 /* ГРАФІК ВИДАЧІ */
-.sched{margin:18px 0 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
+.sched{margin:18px var(--pad) 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
 .sched h2{font-size:15px;margin:0 0 10px;color:var(--green);font-weight:700;letter-spacing:.3px}
 .sched-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:14px}
 .sched-row:first-of-type{border-top:0}
@@ -914,18 +923,25 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 .pk-warn{font-size:13px;color:var(--t2);margin:6px 0 10px;line-height:1.45}
 
 /* ДОВІРА: як це працює, гарантія, відгуки */
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 6px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px var(--pad) 6px}
 .tcard{border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
 .tcard h2{font-size:15px;margin:0 0 10px;color:var(--green);font-weight:700;letter-spacing:.3px}
 .tcard ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:var(--t2)}
 .tcard p{margin:0;font-size:14px;line-height:1.6;color:var(--t2)}
 .tcard b{color:var(--text)}
-#revs-sec{display:none;margin:12px 0 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
+#revs-sec{display:none;margin:12px var(--pad) 6px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:16px 18px}
 #revs-sec h2{font-size:15px;margin:0 0 4px;color:var(--green);font-weight:700;letter-spacing:.3px}
 .rv-sum{font-size:13px;color:var(--t2);margin-bottom:10px}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .rv-card{border:1px dashed var(--line2);border-radius:var(--r);padding:12px 14px;font-size:14px;line-height:1.5;color:var(--t2)}
 .rv-card .st{color:var(--green);letter-spacing:2px}.rv-card b{color:var(--text)}.rv-card small{display:block;margin-top:6px;color:var(--t3)}
+
+/* Смуга довіри */
+.tstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px var(--pad) 8px}
+.tb{border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);padding:12px 14px;font-size:13px;line-height:1.4;color:var(--t2)}
+.tb b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.pickcard{border:1px dashed var(--green);border-radius:var(--r2);padding:14px 16px;margin:8px 0 12px;font-size:14px;line-height:1.55;color:var(--t2);background:var(--bg2)}
+.pickcard b{color:var(--text)}.pickcard h3{margin:0 0 6px;font-size:14px;color:var(--green);font-weight:700}
 </style>
 <script src="/catalog.js"></script>
 </head>
@@ -1031,31 +1047,14 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div class="hero-visual" id="hero-visual"></div>
   </section>
 
-  <section class="sched" id="schedule">
-    <h2>&gt; графік видачі · Вінниця</h2>
-    <div id="sched-body"></div>
-  </section>
-
-  <div class="trust">
-    <section class="tcard" id="how">
-      <h2>&gt; як це працює</h2>
-      <ol>
-        <li>Оберіть товар на сайті або в Telegram-боті.</li>
-        <li>Виберіть день, точку та час зустрічі у Вінниці.</li>
-        <li>Менеджер підтверджує замовлення. Ви забираєте його на точці та платите на місці — <b>готівкою</b> (карти не приймаємо). Нагадаємо за годину.</li>
-      </ol>
-    </section>
-    <section class="tcard" id="warranty">
-      <h2>&gt; гарантія та обмін</h2>
-      <p><b>14 днів гарантії</b> на поди при заводському дефекті. Якщо щось не так — напишіть менеджеру в Telegram, ми все перевіримо. Продаж лише особам від 18 років.</p>
-    </section>
+  <div class="tstrip">
+    <div class="tb"><b>💵 Без передоплати</b>платите готівкою під час отримання</div>
+    <div class="tb"><b>🤝 Видача особисто</b>Вінниця · 3 точки щодня</div>
+    <div class="tb"><b>🛡 14 днів гарантії</b>на поди при заводському дефекті</div>
+    <div class="tb"><b>⭐ Живі відгуки</b>лише від реальних покупців</div>
+    <div class="tb" style="cursor:pointer" onclick="window.open('https://t.me/+5hhcMqrtkN00MjIy')"><b>📣 Наш канал</b>новини, наявність, відгуки — підписуйтесь</div>
+    <div class="tb" id="tb-done" style="display:none"><b>✅ Видано замовлень</b><span id="tb-done-n"></span></div>
   </div>
-  <section id="revs-sec">
-    <h2>&gt; відгуки клієнтів</h2>
-    <div class="rv-sum" id="rv-sum"></div>
-    <div class="rv-grid" id="rv-grid"></div>
-  </section>
-
   <div class="banner-wrap">
     <div class="banner-track" id="btrack">
       <div class="bslide b0">
@@ -1077,10 +1076,10 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div class="bdots" id="bdots"></div>
   </div>
 
-  <div class="timer-bar" onclick="window.open('https://t.me/BroykVapeshop')">
+  <div class="timer-bar" onclick="window.open('https://t.me/+5hhcMqrtkN00MjIy')">
     <div class="timer-left">
-      <div class="timer-label">Підпишись на тгк</div>
-      <div>@BroykVapeshop</div>
+      <div class="timer-label">Підпишись на наш канал</div>
+      <div>Broyk Shop · Telegram</div>
     </div>
     <div class="timer-val" id="timer">--:--:--</div>
   </div>
@@ -1122,6 +1121,32 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div class="sec-head"><div class="sec-title">Нещодавно переглянуті</div></div>
     <div class="hscroll" id="rec-scroll"></div>
   </div>
+
+  <section class="sched" id="schedule">
+    <h2>&gt; графік видачі · Вінниця</h2>
+    <div id="sched-body"></div>
+  </section>
+
+  <div class="trust">
+    <section class="tcard" id="how">
+      <h2>&gt; як це працює</h2>
+      <ol>
+        <li>Оберіть товар на сайті або в Telegram-боті.</li>
+        <li>Виберіть день, точку та час зустрічі у Вінниці.</li>
+        <li>Менеджер підтверджує замовлення. Ви забираєте його на точці та платите на місці — <b>готівкою</b> (карти не приймаємо). Нагадаємо за годину.</li>
+      </ol>
+    </section>
+    <section class="tcard" id="warranty">
+      <h2>&gt; гарантія та обмін</h2>
+      <p><b>14 днів гарантії</b> на поди при заводському дефекті. Якщо щось не так — напишіть менеджеру в Telegram, ми все перевіримо. Продаж лише особам від 18 років.</p>
+    </section>
+  </div>
+  <section id="revs-sec">
+    <h2>&gt; відгуки клієнтів</h2>
+    <div class="rv-sum" id="rv-sum"></div>
+    <div class="rv-grid" id="rv-grid"></div>
+  </section>
+
 
 <!-- SEO ТЕКСТ БЛОК -->
 <div class="about">
@@ -1339,12 +1364,14 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div class="ship-track"><div class="ship-fill" id="ship-fill" style="width:0%"></div></div>
     </div>
     <div class="min-warn" id="min-warn">Мінімальна сума замовлення — 200 грн</div>
+    <div id="promo-wrap" style="display:none">
     <div class="sec-lbl">Промокод</div>
     <div class="promo-row">
       <input class="promo-inp" id="promo-inp" placeholder="Введіть промокод">
       <button class="promo-btn" onclick="applyPromo()">Застосувати</button>
     </div>
     <div class="promo-ok" id="promo-ok"></div>
+    </div>
     <div class="sec-lbl">Спосіб отримання</div>
     <div class="dtabs">
       <div class="dtab on" id="dt-nova" onclick="setDel('nova')">Нова пошта</div>
@@ -1357,18 +1384,18 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div id="blist"></div>
     </div>
     <div id="del-pick" style="display:none">
-      <div class="sec-lbl">День</div>
-      <div class="tgrid" id="pk-days"></div>
-      <div class="pk-warn" id="pk-warn"></div>
-      <div class="sec-lbl">Точка зустрічі</div>
-      <div id="pk-points"></div>
-      <div class="sec-lbl" id="pk-tl">Час</div>
-      <div class="tgrid" id="pk-times"></div>
+      <div class="pickcard">
+        <h3>&gt; самовивіз оформлюється в Telegram-боті</h3>
+        Натисніть кнопку «Оформити в Telegram» нижче — бот відкриється <b>з вашим кошиком</b>. Там оберіть <b>день, точку й час</b>: бот покаже лише вільний час, перевірить наявність і одразу передасть замовлення менеджеру.<br>
+        <b>Без передоплати</b> — платите готівкою під час зустрічі.
+      </div>
     </div>
+    <div id="cust-fields">
     <input class="cinput" id="oname" placeholder="Ім'я та прізвище">
     <input class="cinput" id="ophone" placeholder="Номер телефону" type="tel">
     <label class="save-row"><input type="checkbox" id="saveDel"> Зберегти дані доставки</label>
-    <button class="order-btn" onclick="sendOrder()">Оформити замовлення</button>
+    </div>
+    <button class="order-btn" id="order-btn" onclick="sendOrder()">Оформити замовлення</button>
     <button class="close-btn" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram-боті</button>
     <button class="close-btn" onclick="closeCart()">Закрити</button>
   </div>
@@ -1683,12 +1710,7 @@ let isLight=false;
 const MIN=200,FREE=1500;
 
 function checkPromo(code) {
-  const codes = {
-    "BROYK10": 10,
-    "VAPE15": 15,
-    "VINNITSA20": 20
-  };
-  return codes[code.toUpperCase()] || 0;
+  return 0; // промокоди вимкнено
 }
 const ORDER_WORKER="https://broykshop.makarsimcuk10.workers.dev";
 const NP_WORKER="https://broyk-nova-poshta.makarsimcuk10.workers.dev";
@@ -2191,7 +2213,15 @@ function setDel(m){
   document.getElementById("dt-pick").classList.toggle("on",m==="pick");
   document.getElementById("del-nova").style.display=m==="nova"?"block":"none";
   document.getElementById("del-pick").style.display=m==="pick"?"block":"none";
-  if(m==="pick")pkRender();
+  const pk=m==="pick";
+  ["cust-fields"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=pk?"none":"block";});
+  const ob=document.getElementById("order-btn");if(ob)ob.innerText=pk?"✈ Оформити в Telegram":"Оформити замовлення";
+}
+function openBotCart(){
+  const parts=[];let cut=false,len=0;
+  cart.forEach(i=>{const p=P.find(x=>x.n===i.n);if(!p)return;const t=p.id+"x"+Math.min(i.q,20);if(len+t.length+1>62||parts.length>=12){cut=true;return;}parts.push(t);len+=t.length+1;});
+  if(cut)toast("Частина товарів не вмістилась — додайте решту в боті");
+  window.open("https://t.me/Broyksellerbot"+(parts.length?"?start=c"+parts.join("_"):""),"_blank");
 }
 function pickTime(el){document.querySelectorAll(".tchip").forEach(t=>t.classList.remove("on"));el.classList.add("on");selTime=el.innerText;}
 
@@ -2229,6 +2259,7 @@ function sendOrder(){
   if(sending)return;sending=true;
   if(!cart.length){toast("Кошик порожній");sending=false;return;}
   let sum=cart.reduce((a,i)=>a+i.p*i.q,0);
+  if(delMode==="pick"){sending=false;openBotCart();return;}
   if(sum<MIN){toast("Мінімальне замовлення — "+MIN+" грн");sending=false;return;}
   let n=document.getElementById("oname").value.trim(),ph=document.getElementById("ophone").value.trim();
   if(!n){toast("Введіть ім'я");sending=false;return;}
@@ -2501,7 +2532,7 @@ async function siteSync(){
     const j=await r.json();
     if(Array.isArray(j.oos)){const s=new Set(j.oos);P.forEach(p=>{p.oos=s.has(p.id);});}
     if(j.pickup&&Array.isArray(j.pickup.points)&&j.pickup.points.length)PK=Object.assign(PK,j.pickup);
-    renderSched();renderReviews(j.reviews);initHits();renderRecent();
+    renderSched();renderReviews(j.reviews);if(j.stats&&j.stats.done>=50){const d=document.getElementById("tb-done");if(d){d.style.display="block";document.getElementById("tb-done-n").textContent=j.stats.done+" та рахуємо далі";}}initHits();renderRecent();
     if(curCat&&document.getElementById("pgrid")){try{renderLines(curCat);}catch(e){}renderProds(curCat);}
     if(delMode==="pick")pkRender();
   }catch(e){}
