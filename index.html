@@ -951,11 +951,11 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 <span class="w">██╔══██╗</span> ╚════██║
 <span class="w">██████╔╝</span> ███████║
 <span class="w">╚═════╝ </span> ╚══════╝</pre>
-  <div class="bl" style="--d:.15s">&gt; broyk_shop --boot v2.6</div>
-  <div class="bl" style="--d:.5s">&gt; mount /catalog ........ <b>[ OK ]</b></div>
-  <div class="bl" style="--d:.85s">&gt; link nova_poshta ...... <b>[ OK ]</b></div>
-  <div class="bl" style="--d:1.2s">&gt; check age_gate ........ <b>[ OK ]</b></div>
-  <div class="bl" style="--d:1.55s"><b>&gt; ACCESS GRANTED</b><span class="cur"></span></div>
+  <div class="bl" style="--d:.05s">&gt; broyk_shop --boot v2.6</div>
+  <div class="bl" style="--d:.15s">&gt; mount /catalog ........ <b>[ OK ]</b></div>
+  <div class="bl" style="--d:.25s">&gt; link nova_poshta ...... <b>[ OK ]</b></div>
+  <div class="bl" style="--d:.35s">&gt; check age_gate ........ <b>[ OK ]</b></div>
+  <div class="bl" style="--d:.45s"><b>&gt; ACCESS GRANTED</b><span class="cur"></span></div>
 </div></div>
 
 <!-- TOAST -->
@@ -2473,6 +2473,7 @@ async function siteSync(){
     if(!r.ok)return;
     const j=await r.json();
     if(Array.isArray(j.oos)){const s=new Set(j.oos);P.forEach(p=>{p.oos=s.has(p.id);});}
+    if(Array.isArray(j.top)&&j.top.length>=3){const t=new Set(j.top);P.forEach(p=>{p.hit=t.has(p.id);});try{initHits();initHeroVisual();}catch(e){}}
     if(j.pickup&&Array.isArray(j.pickup.points)&&j.pickup.points.length)PK=Object.assign(PK,j.pickup);
     renderSched();renderReviews(j.reviews);if(j.stats&&j.stats.done>=50){const d=document.getElementById("tb-done");if(d){d.style.display="block";document.getElementById("tb-done-n").textContent=j.stats.done+" та рахуємо далі";}}initHits();renderRecent();
     if(curCat&&document.getElementById("pgrid")){try{renderLines(curCat);}catch(e){}renderProds(curCat);}
@@ -2516,7 +2517,7 @@ try{
 function hideSplash(){
   setTimeout(()=>{
     document.getElementById("splash").classList.add("out");
-  },1950);
+  },850);
 }
 
 try{
