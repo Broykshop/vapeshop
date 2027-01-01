@@ -187,7 +187,7 @@ html{overflow-x:hidden}
 body{
   font-family:var(--font);font-size:1rem;line-height:1.5;
   background:var(--bg);color:var(--text);
-  min-height:100vh;width:100%;max-width:100vw;overflow-x:hidden;
+  min-height:100vh;width:100%;max-width:100vw;overflow-x:clip;
   padding-bottom:104px;position:relative;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
@@ -661,14 +661,6 @@ img{-webkit-user-drag:none}
 @keyframes cfFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
 /* ── МАСКОТ ── */
-#mascot-wrap{position:fixed;bottom:100px;right:14px;width:120px;height:auto;z-index:4000;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5));animation:mascotFloat 3.2s ease-in-out infinite}
-#mascot-wrap.dragging{animation:none;cursor:grabbing}
-#mascot-wrap img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
-@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.mascot-bounce{animation:mascotBounce .4s ease !important}
-@keyframes mascotBounce{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
-#mascot-stack{position:absolute;inset:0;pointer-events:none}
-@media(max-width:899px){#mascot-wrap{width:76px !important;bottom:96px !important;right:8px !important;opacity:.9 !important}}
 
 /* ═══════════ ДЕСКТОП (900px+) ═══════════ */
 @media(min-width:900px){
@@ -688,7 +680,6 @@ img{-webkit-user-drag:none}
   .cat{min-height:230px;padding:24px 22px}
   .subcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .toast{top:84px}
-  #mascot-wrap{bottom:24px;right:24px;width:140px}
   .footer{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;grid-template-areas:"logo links btns" "sub links btns" "copy copy copy";column-gap:48px}
   .footer-links{margin-bottom:0}
 }
@@ -922,6 +913,19 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 .tb b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
 .pickcard{border:1px dashed var(--green);border-radius:var(--r2);padding:14px 16px;margin:8px 0 12px;font-size:14px;line-height:1.55;color:var(--t2);background:var(--bg2)}
 .pickcard b{color:var(--text)}.pickcard h3{margin:0 0 6px;font-size:14px;color:var(--green);font-weight:700}
+
+/* ── мобільні правки ── */
+.fsticky{position:sticky;top:var(--hh,63px);z-index:60;background:var(--bg);padding-top:6px;margin-bottom:6px;box-shadow:0 8px 14px -10px #000}
+.fsticky .fbar,.fsticky .lbar{padding-bottom:8px}
+.lbar{scroll-behavior:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.fbar{overscroll-behavior-x:contain}
+.lchip,.fbtn{transition:none}
+.tstrip .tb:nth-child(5){grid-column:1/-1}
+@media(max-width:600px){.tstrip{grid-template-columns:1fr 1fr;gap:8px}.tb{padding:10px 12px;font-size:12px}}
+#revs-sec{border-color:var(--green);background:linear-gradient(180deg,color-mix(in srgb,var(--green) 8%,var(--bg2)),var(--bg2))}
+#revs-sec h2{font-size:18px}
+.rv-card{font-size:15px;border-style:solid}
+@media(max-width:700px){.rv-grid{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.rv-grid::-webkit-scrollbar{display:none}.rv-card{flex:0 0 82%;scroll-snap-align:start}}
 </style>
 <script src="/catalog.js"></script>
 </head>
@@ -982,6 +986,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   </nav>
   <div class="h-right">
     <div class="hclock" aria-hidden="true"><b>●</b> SYS.OK <span id="hclock-t">--:--:--</span> KYIV</div>
+    <div class="hbtn" id="h-wish" onclick="openWish();setNav('wish')" aria-label="Бажане"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
     <div id="acBtn" class="hbtn" onclick="openAuth()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></div>
     <button class="hbtn cart-hbtn" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12.5H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg> <span id="ccount">0</span></button>
   </div>
@@ -1020,6 +1025,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div class="hero-cta">
         <button class="btn-primary" onclick="document.getElementById('cats-sec').scrollIntoView({behavior:'smooth',block:'start'})">Дивитись каталог →</button>
         <button class="btn-ghost" onclick="window.open('https://t.me/Broyksellerbot')">✈ Замовити в Telegram</button>
+        <button class="btn-ghost" onclick="openReviews()">⭐ Відгуки клієнтів</button>
       </div>
       <div class="hero-stats">
         <div class="hstat"><b>1–3 дні</b><span>Нова Пошта по Україні</span></div>
@@ -1038,6 +1044,11 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <div class="tb" style="cursor:pointer" onclick="window.open('https://t.me/+5hhcMqrtkN00MjIy')"><b>📣 Наш канал</b>новини, наявність, відгуки — підписуйтесь</div>
     <div class="tb" id="tb-done" style="display:none"><b>✅ Видано замовлень</b><span id="tb-done-n"></span></div>
   </div>
+  <section id="revs-sec">
+    <h2>&gt; відгуки клієнтів</h2>
+    <div class="rv-sum" id="rv-sum"></div>
+    <div class="rv-grid" id="rv-grid"></div>
+  </section>
   <div class="banner-wrap">
     <div class="banner-track" id="btrack">
       <div class="bslide b0">
@@ -1064,7 +1075,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div class="timer-label">Підпишись на наш канал</div>
       <div>Broyk Shop · Telegram</div>
     </div>
-    <div class="timer-val" id="timer">--:--:--</div>
+    <div class="timer-val" id="timer-x">→</div>
   </div>
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 3 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span><span><b>&gt;</b> NOVA_POSHTA 1–3D &nbsp;//&nbsp; WARRANTY 14D &nbsp;//&nbsp; PICKUP: 3 POINTS &nbsp;//&nbsp; VINNYTSIA, UA &nbsp;//&nbsp; <b>0x42 0x53</b> &nbsp;//&nbsp;</span></div></div>
@@ -1124,11 +1135,6 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <p><b>14 днів гарантії</b> на поди при заводському дефекті. Якщо щось не так — напишіть менеджеру в Telegram, ми все перевіримо. Продаж лише особам від 18 років.</p>
     </section>
   </div>
-  <section id="revs-sec">
-    <h2>&gt; відгуки клієнтів</h2>
-    <div class="rv-sum" id="rv-sum"></div>
-    <div class="rv-grid" id="rv-grid"></div>
-  </section>
 
 
 <!-- SEO ТЕКСТ БЛОК -->
@@ -1254,12 +1260,14 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 <div id="products" style="display:none">
   <button class="back-btn" id="back-prod" onclick="backProd()">‹ Назад</button>
   <div class="fs-title" id="prod-title"></div>
+  <div class="fsticky">
   <div class="lbar" id="lbar"></div>
   <div class="fbar">
     <button class="fbtn on" id="f-all" onclick="setF('all')">Всі</button>
     <button class="fbtn" id="f-hit" onclick="setF('hit')">Хіт</button>
     <button class="fbtn" id="f-asc" onclick="setF('asc')">↑ Ціна</button>
     <button class="fbtn" id="f-desc" onclick="setF('desc')">↓ Ціна</button>
+  </div>
   </div>
   <div class="sinput-wrap">
     <span class="sico">/</span>
@@ -1458,11 +1466,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   </div>
 </div>
 
-<!-- MASCOT -->
-<div id="mascot-wrap">
-  <div id="mascot-stack"></div>
-  <img id="mascot-img" src="mascot.png" alt="Помічник Broyk" draggable="false">
-</div>
+
 
   
 <!-- BOTTOM NAV -->
@@ -1477,8 +1481,8 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
     <span class="bni-icon" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12.5H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="bni-badge" id="cbadge">0</span></span>
     <span class="bni-label">Кошик</span>
   </button>
-  <button class="bni" id="bn-wish" onclick="openWish();setNav('wish')">
-    <span class="bni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="bni-label">Бажане</span>
+  <button class="bni" id="bn-rev" onclick="openReviews();setNav('')">
+    <span class="bni-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="bni-label">Відгуки</span>
   </button>
   <button class="bni" id="bn-prof" onclick="cu?openProfile():openAuth()">
     <span class="bni-icon" id="bn-prof-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="bni-label">Профіль</span>
@@ -2021,89 +2025,9 @@ function openCart(){
   loadDelData();
 }
 
-/* ── MASCOT DRAG ── */
-(function(){
-  const wrap = document.getElementById('mascot-wrap');
-  if(!wrap) return;
-  let dragging=false, offX=0, offY=0;
-
-  function clampPos(x,y){
-    const w = wrap.offsetWidth, h = wrap.offsetHeight;
-    const maxX = window.innerWidth - w - 4;
-    const maxY = window.innerHeight - h - 4;
-    return { x: Math.min(Math.max(4,x), maxX), y: Math.min(Math.max(4,y), maxY) };
-  }
-  function setPos(x,y){
-    const p = clampPos(x,y);
-    wrap.style.left = p.x + 'px';
-    wrap.style.top = p.y + 'px';
-    wrap.style.right = 'auto';
-    wrap.style.bottom = 'auto';
-  }
-  wrap.addEventListener('pointerdown', e=>{
-    dragging = true;
-    wrap.setPointerCapture(e.pointerId);
-    const rect = wrap.getBoundingClientRect();
-    offX = e.clientX - rect.left;
-    offY = e.clientY - rect.top;
-    wrap.classList.add('dragging');
-  });
-  wrap.addEventListener('pointermove', e=>{
-    if(!dragging) return;
-    setPos(e.clientX - offX, e.clientY - offY);
-  });
-  function endDrag(){ dragging=false; wrap.classList.remove('dragging'); }
-  wrap.addEventListener('pointerup', endDrag);
-  wrap.addEventListener('pointercancel', endDrag);
-  window.addEventListener('resize', ()=>{
-    const rect = wrap.getBoundingClientRect();
-    if(rect.left && rect.top) setPos(rect.left, rect.top);
-  });
-})();
-
-/* ── MASCOT FLY ANIMATION + STACK ── */
-let mascotStackItems=[];
-function flyToMascot(e, imgSrc){
-  const mascot=document.getElementById('mascot-wrap');
-  if(!mascot||!e) return;
-  let startEl=e.target.closest('.card,.rec-card,.sim-card')||e.target;
-  let startImg=startEl.querySelector?startEl.querySelector('img'):null;
-  let startRect=(startImg||startEl).getBoundingClientRect();
-  let mRect=mascot.getBoundingClientRect();
-  let handX=mRect.left+mRect.width*0.52;
-  let handY=mRect.top+mRect.height*0.6;
-
-  let fly=document.createElement('img');
-  fly.src=imgSrc||(startImg?startImg.src:'');
-  fly.style.cssText=`position:fixed;left:${startRect.left}px;top:${startRect.top}px;width:${startRect.width||40}px;height:${startRect.height||40}px;object-fit:contain;z-index:99999;border-radius:10px;pointer-events:none;transition:all .7s cubic-bezier(.3,0,.2,1);opacity:.95;background:#111`;
-  document.body.appendChild(fly);
-  requestAnimationFrame(()=>{
-    fly.style.left=(handX-15)+'px';
-    fly.style.top=(handY-15)+'px';
-    fly.style.width='30px';
-    fly.style.height='30px';
-    fly.style.opacity='.3';
-  });
-  setTimeout(()=>{
-    fly.remove();
-    mascotStackItems.push(imgSrc||(startImg?startImg.src:''));
-    renderMascotStack();
-    mascot.classList.add('mascot-bounce');
-    setTimeout(()=>mascot.classList.remove('mascot-bounce'),400);
-  },700);
-}
-function renderMascotStack(){
-  const stack=document.getElementById('mascot-stack');
-  if(!stack) return;
-  const totalQty=cart.reduce((a,i)=>a+i.q,0);
-  const shown=mascotStackItems.slice(-5);
-  stack.innerHTML=shown.map((src,i)=>{
-    const rot=(i%2===0?-1:1)*(6+i*3);
-    const shift=i*7;
-    const leftPct=50+(i%2===0?-shift:shift);
-    return `<img src="${src}" style="position:absolute;bottom:${16+i*4}%;left:${leftPct}%;width:22%;max-width:30px;aspect-ratio:1;object-fit:contain;border-radius:6px;border:1.5px solid #fff;background:#111;transform:translateX(-50%) rotate(${rot}deg);box-shadow:0 2px 6px rgba(0,0,0,.4)">`;
-  }).join('')+(totalQty>0?`<div style="position:absolute;top:-4%;right:-4%;background:var(--green);color:#000;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px">${totalQty}</div>`:'');
-}
+/* анімація «польоту» товару в кошик: лише легкий пульс значка кошика */
+function flyToMascot(){const b=document.getElementById("bn-cart");if(b){b.classList.add("cpop");setTimeout(()=>b.classList.remove("cpop"),300);}}
+function renderMascotStack(){}
 function closeCart(){document.getElementById("cart").style.display="none";}
 function renderCart(){
   let el=document.getElementById("citems"),em=document.getElementById("cempty"),cf=document.getElementById("cart-form");
@@ -2263,7 +2187,7 @@ localStorage.setItem('lastOrder', Date.now());
     let contactHtml=`${n}<br>${ph}`;
     let snapItems=[...cart];
     let snapTotal=fin;
-    cart=[];discount=0;mascotStackItems=[];updCount();renderMascotStack();sv();
+    cart=[];discount=0;updCount();sv();
     try{document.getElementById("promo-ok").style.display="none";}catch(e){}
     try{document.getElementById("promo-inp").value="";}catch(e){}
     launchConf();
@@ -2690,7 +2614,7 @@ window.openD = function(id){
 </div>
 <script>
 (function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||window.innerWidth<900;
 
   /* ── розшифровка тексту ── */
   var CH='01#$%&*<>/\\';
@@ -2855,6 +2779,8 @@ window.openD = function(id){
     else if(e.key==='/'){e.preventDefault();ttyOpen('find ');}
   });
 })();
+
+(function(){function hh(){var h=document.querySelector(".header");if(h)document.documentElement.style.setProperty("--hh",Math.round(h.getBoundingClientRect().height-1)+"px");}addEventListener("load",hh);addEventListener("resize",hh);setTimeout(hh,500);setTimeout(hh,2500);})();
 </script>
 </body>
 </html>
