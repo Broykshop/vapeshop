@@ -1347,7 +1347,7 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
       <div class="ship-lbl" id="ship-lbl"></div>
       <div class="ship-track"><div class="ship-fill" id="ship-fill" style="width:0%"></div></div>
     </div>
-    <div class="min-warn" id="min-warn">Мінімальна сума замовлення — 200 грн</div>
+    <div class="min-warn" id="min-warn">Мінімальна сума замовлення — 500 грн</div>
     <div id="promo-wrap" style="display:none">
     <div class="sec-lbl">Промокод</div>
     <div class="promo-row">
@@ -1421,6 +1421,10 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
   </div>
   <div class="psec">
     <div class="prow" style="display:block">
+      <div style="font-size:12px;color:var(--t3);margin-bottom:8px">Телефон (для замовлень)</div>
+      <div class="nick-row" style="padding:0"><input class="nick-inp" id="phone-inp" type="tel" placeholder="0XX XXX XX XX"><button class="nick-save" onclick="savePhone()">Зберегти</button></div>
+    </div>
+    <div class="prow" style="display:block">
       <div style="font-size:12px;color:var(--t3);margin-bottom:8px">Нікнейм</div>
       <div class="nick-row" style="padding:0"><input class="nick-inp" id="nick-inp" placeholder="Новий нікнейм"><button class="nick-save" onclick="saveNick()">Зберегти</button></div>
     </div>
@@ -1446,8 +1450,9 @@ body.gl #success-screen{animation:glScr .7s steps(2) 1}
 <div id="auth">
   <div id="auth-reg">
     <div class="auth-title">Ваш профіль</div>
-    <div class="auth-sub">Збережемо кошик, обране та історію замовлень на цьому пристрої. Ні пароль, ні email не потрібні.</div>
-    <input class="ainput" id="r-name" placeholder="Як до вас звертатись?" maxlength="30">
+    <div class="auth-sub">Імʼя та телефон зберігаються лише на вашому пристрої і підставляються в замовлення. Пароль і email не потрібні.</div>
+    <input class="ainput" id="r-name" placeholder="Як до вас звертатись?" maxlength="30" autocomplete="given-name">
+    <input class="ainput" id="r-phone" placeholder="Телефон: 0XX XXX XX XX" type="tel" maxlength="20" autocomplete="tel">
     <button class="a-main" onclick="doReg()">Продовжити</button>
     <button class="a-close" onclick="closeAuth()">Закрити</button>
   </div>
@@ -1673,7 +1678,7 @@ let delMode="nova",selTime="",discount=0;
 let selCity="",cityT=null,branchT=null;
 let recent=[];
 let isLight=false;
-const MIN=200,FREE=1500;
+const MIN=500,FREE=1500;
 
 function checkPromo(code) {
   return 0; // промокоди вимкнено
@@ -2132,7 +2137,11 @@ function renderCart(){
   sb.style.display="block";
   sl.innerText=left>0?"До безкоштовної доставки: "+left+" грн":"Безкоштовна доставка!";
   sf.style.width=pct+"%";
-  document.getElementById("min-warn").classList.toggle("on",sum<MIN);
+  const mw=document.getElementById("min-warn");
+  mw.classList.toggle("on",sum<MIN);
+  mw.innerText="Мінімальна сума замовлення — "+MIN+" грн. Додайте ще товарів на "+Math.max(0,MIN-sum)+" грн";
+  const ob=document.getElementById("order-btn");if(ob)ob.style.opacity=sum<MIN?".5":"";
+  fillCust();
 }
 function plusC(i){cart[i].q++;updCount();renderCart();sv();}
 function minC(i){if(cart[i].q>1)cart[i].q--;else cart.splice(i,1);updCount();renderCart();sv();}
@@ -2203,8 +2212,8 @@ function sendOrder(){
   if(sending)return;sending=true;
   if(!cart.length){toast("Кошик порожній");sending=false;return;}
   let sum=cart.reduce((a,i)=>a+i.p*i.q,0);
+  if(sum<MIN){toast("Мінімальне замовлення — "+MIN+" грн. Додайте ще на "+(MIN-sum)+" грн");sending=false;return;}
   if(delMode==="pick"){sending=false;openBotCart();return;}
-  if(sum<MIN){toast("Мінімальне замовлення — "+MIN+" грн");sending=false;return;}
   let n=document.getElementById("oname").value.trim(),ph=document.getElementById("ophone").value.trim();
   if(!n){toast("Введіть ім'я");sending=false;return;}
   if(!ph){toast("Введіть телефон");sending=false;return;}
@@ -2333,10 +2342,31 @@ function updAcBtn(){
 }
 function openAuth(){document.getElementById("auth").style.display="block";}
 function closeAuth(){document.getElementById("auth").style.display="none";}
+function normPhone(v){
+  let d=(v||"").replace(/\D/g,"");
+  if(d.length===10&&d[0]==="0")d="38"+d;
+  else if(d.length===11&&d.slice(0,2)==="80")d="3"+d;
+  return /^380\d{9}$/.test(d)?"+"+d:null;
+}
+function fmtPhone(p){return p&&p.length===13?p.replace(/^(\+380)(\d{2})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5"):(p||"");}
 function doReg(){
   let name=document.getElementById("r-name").value.trim().slice(0,30);
+  let ph=normPhone(document.getElementById("r-phone").value);
   if(!name){toast("Введіть імʼя");return;}
-  cu={name};sv();closeAuth();updAcBtn();toast("✔ Профіль створено");
+  if(!ph){toast("Введіть телефон у форматі 0XX XXX XX XX");return;}
+  cu={name,phone:ph};sv();closeAuth();updAcBtn();fillCust(true);toast("✔ Профіль створено");
+}
+function fillCust(force){
+  if(!cu)return;
+  const n=document.getElementById("oname"),p=document.getElementById("ophone");
+  if(n&&(force||!n.value))n.value=cu.name||"";
+  if(p&&cu.phone&&(force||!p.value))p.value=fmtPhone(cu.phone);
+}
+function savePhone(){
+  let ph=normPhone(document.getElementById("phone-inp").value);
+  if(!cu){toast("Спочатку створіть профіль");return;}
+  if(!ph){toast("Формат: 0XX XXX XX XX");return;}
+  cu.phone=ph;document.getElementById("p-email").innerText="📞 "+fmtPhone(ph);sv();fillCust(true);toast("✔ Телефон збережено");
 }
 
 function openProfile(){
@@ -2344,7 +2374,7 @@ function openProfile(){
   let av=cu.avatar||cu.name[0].toUpperCase();
   document.getElementById("p-avatar").innerText=av;
   document.getElementById("p-name").innerText=cu.name;
-  document.getElementById("p-email").innerText="Профіль зберігається на цьому пристрої";
+  document.getElementById("p-email").innerText=cu.phone?"📞 "+fmtPhone(cu.phone):"Додайте телефон нижче";
   renderOH();scrollTo(0,0);
 }
 function closeProfile(){document.getElementById("profile").style.display="none";}
